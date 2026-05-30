@@ -1,0 +1,222 @@
+
+```{python}
+
+# Suwaki dla różnych rozkładów; dist_type - rodzaj rozkładu, stro - dodatek do id slidera, zależny od miejsca w dashboardzie
+def create_sliders(stro, dist_type):
+
+    if not dist_type:
+        dist_type = "Gauss"
+
+    match dist_type:
+        case "Gauss":
+            sr = "sr" + stro
+            od = "od" + stro
+
+            sl1 = ui.input_slider(sr, label="Wartość średnia", min=-10, max=10, value=0, ticks=True, width = '95%')
+            slider_update(sr, "Wartość średnia")
+            sl2 = ui.input_slider(od, label="Odchylenie standardowe", min=1, max=10, value=1, ticks=True, width = '95%')
+            slider_update(od, "Odchylenie standardowe")
+
+            return sl1, sl2
+
+        case "Gamma":
+            sh = "sh"+ stro
+            sc = "sc"+ stro
+
+            sl1 = ui.input_slider(sh, label="Kształt", min=1, max=10, value=0, ticks=True, width = '95%')
+            slider_update(sh, "Kształt")
+            sl2 = ui.input_slider(sc, label="Skala", min=1, max=5, value=1, ticks=True, width = '95%')
+            slider_update(sc, "Skala")
+
+            return sl1,sl2
+
+        case "Log-Normal":
+            mi = "mi"+ stro
+            sig = "sig"+ stro
+
+            sl1 = ui.input_slider(mi, label="mi", min=-5, max=5, value=0, ticks=True, width = '100%')
+            slider_update(mi, "mi")
+            sl2 = ui.input_slider(sig, label="10*sigma", min=1, max=10, value=5, ticks=True, width = '100%')
+
+            return sl1,sl2
+
+        case "Weibull":
+            a_a = "a_a"+ stro
+            lam_bda = "lam_bda"+ stro
+
+            sl1 = ui.input_slider(a_a, label="10*a", min=10, max=90, value=10, ticks=True, width = '100%')
+            sl2 = ui.input_slider(lam_bda, label="lambda", min=1, max=5, value=1, ticks=True, width = '100%')
+
+            return sl1,sl2
+
+        case "Beta":
+            alf = "alf"+ stro
+            bet = "bet"+ stro
+
+            sl1 = ui.input_slider(alf, label="10*alfa", min=1, max=50, value=5, ticks=True, width = '95%')
+            slider_update(alf, "10*alfa")
+            sl2 = ui.input_slider(bet, label="10*beta", min=1, max=50, value=5, ticks=True, width = '95%')
+
+            return sl1,sl2
+
+        case "Uniform":
+            aaa = "aaa"+ stro
+            bb_aa = "bb_aa"+ stro
+
+            sl1 = ui.input_slider(aaa, label="a", min=-5, max=5, value=0, ticks=True, width = '95%')
+            sl2 = ui.input_slider(bb_aa, label="b-a", min=1, max=5, value=1, ticks=True, width = '95%')
+
+            return sl1,sl2
+
+    return sl1, sl2
+      
+
+ 
+
+def create_data(stro, dist_type, size):
+# dane do wykresu gęstości prawdopodobieństwa dla różnych rozkładów; dist_type - rodzaj rozkładu, stro - dodatek do id slidera, zależny od miejsca w dashboardzie; size - liczba losowań 
+ 
+    if not dist_type:
+        dist_type = "Gauss"
+
+    match dist_type:
+        case "Gauss":
+            mu = input["sr" + stro]() #input.sr()
+            sd = input["od" + stro]() #input.od() 
+            data = rng.normal(loc=mu, scale=sd, size=size)
+            x_range = np.linspace(data.min(), data.max(), 100)
+            y_pdf = stats.norm.pdf(x_range, mu, sd)
+            return data, x_range, y_pdf
+        case "Gamma":
+            k = input["sh" + stro]() #input.sh()
+            teta = input["sc" + stro]() #input.sc() 
+            data = rng.gamma(shape=k, scale=teta, size=size)
+            x_range = np.linspace(0, data.max(), 100)
+            y_pdf = stats.gamma.pdf(x_range, a=k, scale=teta)
+            return data, x_range, y_pdf
+        case "Log-Normal":
+            mu = input["mi" + stro]() #input.mi()
+            sig = 0.1*input["sig" + stro]() #input.sig() 
+            data = rng.lognormal(mean=mu, sigma=sig, size=size)
+            x_range = np.linspace(0, data.max(), 100)
+            y_pdf = stats.lognorm.pdf(x_range, s=sig, scale=np.exp(mu))
+            return data, x_range, y_pdf
+        case "Weibull":
+            a = 0.1*input["a_a" + stro]() #input.a_a()
+            lam = input["lam_bda" + stro]() #lam_bda()
+            data = lam*rng.weibull(a = a, size=size)
+            x_range = np.linspace(0, data.max(), 100)
+            y_pdf = stats.weibull_min.pdf(x_range, c=a, scale=lam)
+            return data, x_range, y_pdf
+        case "Beta":
+            alfa = 0.1*input["alf" + stro]() #input.alf()
+            beta = 0.1*input["bet" + stro]() #input.bet()
+            data = rng.beta(a = alfa, b = beta, size=size)
+            x_range = np.linspace(0, 1, 500)
+            y_pdf = stats.beta.pdf(x_range, a=alfa, b=beta)
+            return data, x_range, y_pdf
+        case "Uniform":
+            a = input["aaa" + stro]() #input.aaa()
+            b = a + input["bb_aa" + stro]() #input.bb_aa()
+            data = rng.uniform(low = a, high = b, size=size)
+            x_range = np.linspace(a, b, 500)
+            y_pdf = stats.uniform.pdf(x_range, loc=a, scale=b-a)
+            return data, x_range, y_pdf
+
+    return data, x_range, y_pdf 
+
+
+def dist_xy(stro, dist_type, lhs):
+    # Losowanie LHS; stro - zmienna x lub y, dist_type - rodzaj rozkładu, lhs - wynik losowania uniform z zakresu (0,1)
+    match dist_type:
+        case "Gauss":
+            mu = input["sr" + stro]() #input.sr()
+            sd = input["od" + stro]() #input.od() 
+            trans_samples  = stats.norm.ppf(lhs, mu, sd)
+            return trans_samples
+        case "Gamma":
+            k = input["sh" + stro]() #input.sh()
+            teta = input["sc" + stro]() #input.sc() 
+            trans_samples  = stats.gamma.ppf(lhs, a=k, scale=teta)
+            return trans_samples           
+        case "Log-Normal":
+            mu = input["mi" + stro]() #input.mi()
+            sig = 0.1*input["sig" + stro]() #input.sig() 
+            trans_samples  = stats.lognorm.ppf(lhs, s=sig, scale=np.exp(mu))
+            return trans_samples            
+        case "Weibull":
+            a = 0.1*input["a_a" + stro]() #input.a_a()
+            lam = input["lam_bda" + stro]() #lam_bda()
+            trans_samples  = stats.weibull_min.ppf(lhs, c=a, scale=lam)
+            return trans_samples           
+        case "Beta":
+            alfa = 0.1*input["alf" + stro]() #input.alf()
+            beta = 0.1*input["bet" + stro]() #input.bet()
+            trans_samples  = stats.beta. ppf(lhs, a=alfa, b=beta)
+            return trans_samples            
+        case "Uniform":
+            a = input["aaa" + stro]() #input.aaa()
+            b = a + input["bb_aa" + stro]() #input.bb_aa()
+            trans_samples  = stats.uniform.ppf(lhs, loc=a, scale=b-a)
+            return trans_samples
+
+
+def create_lhs(dist_type_x, dist_type_y, size):
+# losowanie lhs dla różnych rozkładów; dist_type_x, dist_type_y - rodzaj rozkładu x lub y, size - liczba losowań 
+
+    num_dim = 2
+    lhs = LatinHypercube(d=num_dim, optimization="random-cd", seed=123)  
+    uniform_samples = lhs.random(n=size)
+
+    lhs_x = uniform_samples[:, 0]            
+    lhs_y = uniform_samples[:, 1]
+
+    if not dist_type_x:
+        dist_type_x = "Gauss"
+
+    if not dist_type_y:
+        dist_type_y = "Gauss"
+
+    data_x = dist_xy("x", dist_type_x, lhs_x)
+    data_y = dist_xy("y", dist_type_y, lhs_y)
+    
+    return lhs_x, lhs_y, data_x, data_y
+
+
+
+def wygeneruj_dane(type_type):
+    # generowanie współrzędnych (x,y) na stronie Sampling 2D
+
+    liczba = int(input.Los())
+    rozklad_x = input.dist_x()
+    rozklad_y = input.dist_y()
+
+    if type_type == "Monte Carlo":
+        data_x, _, _= create_data("x", rozklad_x, liczba)
+        data_y, _, _ = create_data("y", rozklad_y, liczba)
+        data_xy = {
+            "x": data_x,
+            "y": data_y
+        }
+        return  data_xy      
+    elif type_type == "LHS":
+        lhs_x, lhs_y, data_x, data_y = create_lhs(rozklad_x, rozklad_y, liczba)
+        data_xy = {
+            "x": data_x,
+            "y": data_y,
+            "lhs_x": lhs_x,
+            "lhs_y": lhs_y
+        }
+        return data_xy
+
+    else:
+        data_x, _, _= create_data("x", rozklad_x, liczba)
+        data_y, _, _ = create_data("y", rozklad_y, liczba)
+        data_xy = {
+            "x": data_x,
+            "y": data_y
+        }
+        return  data_xy      
+ 
+
+```

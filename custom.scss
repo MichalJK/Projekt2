@@ -1,0 +1,276 @@
+/*-- scss:defaults --*/
+$body-bg: #edf2fa; // 
+
+/*-- scss:rules --*/
+.quarto-dashboard-content {
+    background-color: $body-bg;
+    color:#465878 !important;
+}
+
+// Sidebar: tło (bg) i tekst (fg)
+.bslib-sidebar-layout .sidebar {
+  background-color: #465878 !important; 
+  color: #ffffff !important;            
+  
+  // Kolor tekstu wewnątrz sidebaru (linki, nagłówki)
+  * {
+    color: #dee1e3 !important;
+  }
+}
+
+// Górna listwa (navbar)
+.navbar {
+  background-color: #657fab !important;
+  
+  // Tytuł 
+  .navbar-title{
+    color: #dee1e3 !important;
+  }
+}
+
+// linki
+.navbar-nav {   
+  .nav-link {
+    background-color: #54698a !important;
+    color: #dee1e3 !important;
+    
+    // dla stanu hover/active
+    &:hover, &.active {
+       background-color: #edf2fa !important; 
+       color: #6c757d !important;
+    }
+  }
+}
+
+// Karty
+
+.card-header {
+  background-color: #6f8dbf !important; 
+  color: #dee1e3 !important;              /* Kolor tekstu */
+  border-bottom: 1px solid #ddd;          /*  kolor ramki */
+  //font-weight: bold;                      /*  pogrubienie */
+}
+
+// Zakładki
+
+/* Nieaktywne zakładki */
+.nav-tabs .nav-link {
+  background-color: #657fab; /* Kolor tła */
+  color: #dee1e3;           /* Kolor tekstu */
+  border: 1px solid #dee2e6;
+}
+
+/* Aaktywna zakładka */
+.nav-tabs .nav-link.active {
+  background-color: #edf2fa !important; /* Kolor tła aktywnej karty */
+  color: #6c757d !important;            /* Kolor tekstu aktywnej karty */
+  border-color: #6c757d;
+}
+
+/* Efekt po najechaniu myszką (hover) */
+.nav-tabs .nav-link:hover {
+  background-color: #e9ecef !important;
+  color: #0056b3 !important;
+}
+
+// Elementy sidebara (kolory)
+
+.sidebar .form-select {
+  color: #6c757d !important;   
+  background-color: #edf2fa;     
+}
+
+.sidebar .form-select:focus {
+  border-color: #6f8dbf !important; 
+  box-shadow: 0 0 0 0.25rem #6f8dbf !important; 
+}
+
+/* Kolor paska, po którym porusza się suwak */
+.sidebar .card, .bslib-card .irs--shiny .irs-bar {
+  background: #6f8dbf !important;
+  border-top: 1px solid #6f8dbf !important;
+  border-bottom: 1px solid #6f8dbf !important;
+}
+
+/* Kolor uchwytu  */
+.sidebar .card, .bslib-card .irs--shiny .irs-handle {
+  border: 1px solid #6f8dbf !important;
+  background-color: white !important;
+}
+
+/*Kolor "dymku" z wartością nad suwakiem */
+.sidebar .card, .bslib-card .irs--shiny .irs-from, 
+.sidebar .card, .bslib-card .irs--shiny .irs-to, 
+.sidebar .card, .bslib-card .irs--shiny .irs-single {
+  background-color: #6f8dbf !important;
+}
+
+/* Kolor małego "trójkącika" pod dymkiem */
+.sidebar .card, .bslib-card .irs--shiny .irs-from:after, 
+.sidebar .card, .bslib-card .irs--shiny .irs-to:after, 
+.sidebar .card, .bslib-card .irs--shiny .irs-single:after {
+  border-top-color: #6f8dbf !important;
+}
+
+
+/* Przyciski */
+.sidebar .btn {
+  background-color: #6f8dbf !important;   
+  color: #edf2fa !important;             
+  border: none !important;                 
+}
+
+
+/* Efekt po kliknięciu (active/focus) */  //.nav-link.active
+.sidebar .btn:active,
+.sidebar .btn:focus {
+  background-color: #edf2fa !important;
+  color: #6c757d !important;
+  &, * {
+    color: #6c757d !important;
+  }
+}
+
+/* Efekt po najechaniu myszką (hover) */
+.sidebar .btn:hover {
+  background-color: #e9ecef !important; 
+  color: #0056b3 !important;
+    &, * {
+    color: #0056b3 !important;
+  }
+}
+
+
+/*-- scss:rules --*/
+
+// AUTOMATYCZNE SKALOWANIE DLA LAPTOPÓW
+@media (max-width: 1400px) {
+  html {
+    font-size: 5px; // Zmniejsza bazę dla wszystkich jednostek 'rem'
+  }
+  
+  .card-body, .value-box-area {
+    padding: 1px !important; // Ciasniejszy układ na mniejszych ekranach
+  }
+
+  // Pasek główny
+  .navbar {
+    min-height: 40px !important;
+    font-size: 0.75rem !important;
+  }
+
+  // Główny sidebar (lewa strona) oraz wszystkie markdowny w nim
+  #quarto-dashboard-sidebar, 
+  .sidebar-content, 
+  .bslib-sidebar-layout .sidebar {
+    font-size: 0.75rem !important;
+
+    // tekst z ui.markdown()
+    p, span, li, div {
+      font-size: 0.75rem !important;
+      line-height: 1.2 !important;
+    }
+  }
+
+  // ui.markdown() wewnątrz kart (poza sidebarem)
+  .card-body .shiny-markdown-output, 
+  .card-body p {
+    font-size: 0.75rem !important;
+  }  
+
+  .shiny-input-container:has(> .irs) label.control-label {
+    font-size: 12px !important;
+  }
+
+  /* Dymek z wartością */
+  span.irs.irs--shiny .irs-single, 
+  span.irs.irs--shiny .irs-from, 
+  span.irs.irs--shiny .irs-to {
+    font-size: 10px !important;
+  }
+
+  /* Podziałki (ticki) i wartości min/max */
+  span.irs.irs--shiny .irs-grid-text,
+  span.irs.irs--shiny .irs-min, 
+  span.irs.irs--shiny .irs-max {
+    font-size: 7px !important;
+  }
+
+  // Zmniejszenie odstępów wewnątrz kart
+  .card-body {
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+    
+    .shiny-input-container {
+      margin-bottom: 0px !important; // Usuwa zbędny margines pod suwakiem
+    }
+}  
+}
+
+/* Sidebary - czcionka */
+#quarto-dashboard-sidebar, 
+.bslib-sidebar-layout .sidebar, 
+.panel-sidebar, 
+aside.sidebar {
+    font-size: 0.75rem !important;
+
+    /* Celujemy w treść wewnątrz (markdown, p, span, li, div) */
+    &, 
+    .sidebar-content, 
+    .sidebar-title,
+    p, span, li, div {
+        font-size: 0.75rem !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Opcjonalnie: poprawki dla kontrolek Shiny (select, slider itp.) */
+    .shiny-input-container, 
+    .control-label, 
+    .selectize-input {
+        font-size: 0.75rem !important;
+    }
+}
+
+// okienko select czcionka i kolory
+.small-select select {
+    font-size: 12px;                /* Mniejsza czcionka */
+    height: 30px;                   /* Mniejsza wysokość */
+    padding: 2px 5px;               /* Mniejszy padding */
+}
+
+#Language {
+  background-color: white !important;
+  color: black !important;
+  border-radius: 8px;
+  
+  // Stylowanie wewnątrz (zagnieżdżenie SCSS)
+  option {
+    background-color: white !important;
+    color: black !important;
+  }
+}
+
+#Los {
+  background-color: white !important;
+  color: black !important;
+  border-radius: 8px;
+  
+  // Stylowanie wewnątrz (zagnieżdżenie SCSS)
+  option {
+    background-color: white !important;
+    color: black !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,138 @@
+```{python}
+
+# Wykresy
+
+def style_plot(fig):
+    # Ostylowanie wykresu
+    fig.update_layout(
+        font=dict(size=8), # Globalny rozmiar czcionki na wykresie
+        margin=dict(l=10, r=10, t=10, b=10), # Zmniejszenie marginesów
+        hoverlabel=dict(font_size=10)
+    )
+    # Zmniejszenie czcionki tytułów osi
+    fig.update_xaxes(title_font=dict(size=12), tickfont=dict(size=10))
+    fig.update_yaxes(title_font=dict(size=12), tickfont=dict(size=10))
+    return fig
+
+def slider_update(str1,str2):
+    # Zmiana języka w sliderach
+    @reactive.effect
+    def _():
+        lang = input.Language() 
+        i18n.set("locale", lang)
+        ui.update_slider(str1, label=i18n.t(str2))
+
+def wykres_1(data, bins, x_range, y_pdf):
+    # Histogram ze zmianą języka na stronie Distributions
+    df = pd.DataFrame({'histogram': data})
+    lang = input.Language() 
+    i18n.set("locale", lang)
+
+    fig = px.histogram(df, nbins=bins, histnorm='probability density', color_discrete_sequence=["#6f8dbf"],
+                   title=i18n.t(""), marginal="rug",
+                   opacity=0.7,  labels={'value': i18n.t('Wartość wylosowana'), 'variable': ''})
+
+    fig.update_layout(
+        yaxis=dict(
+            domain=[0.17, 1],
+            title=dict(
+                text=i18n.t("gęstość prawdopodobieństwa"),
+                standoff=5
+            )
+        ),
+        yaxis2=dict(domain=[0, 0.12]), 
+        xaxis=dict(title=dict(standoff=5))
+    )
+
+    fig.update_traces(
+    selector=dict(type='histogram'),
+    marker_line_width=1,
+    marker_line_color="white" 
+    )
+
+    fig.add_trace(
+        go.Scatter(x=x_range, y=y_pdf, mode='lines', name='PDF',
+                line=dict(color='firebrick', width=3))
+    )
+
+    return fig
+
+def wykres_2(data):
+    # Dystrybuanta ze zmianą języka na  stronie Distributions
+    lang = input.Language() 
+    i18n.set("locale", lang)
+
+    fig = px.ecdf(data,  color_discrete_sequence=["#6f8dbf"],
+                   title=i18n.t(""), marginal="rug",
+                   opacity=0.7, labels={'value': i18n.t('Wartość wylosowana')})
+
+    fig.update_layout(
+        yaxis=dict(
+            domain=[0.17, 1],
+            title=dict(
+                text=i18n.t("prawdopodobieństwo<br>skumulowane"),
+                standoff=3
+            )
+        ),
+        yaxis2=dict(domain=[0, 0.12]), 
+        # xaxis=dict(title=dict(standoff=-3)),
+        showlegend=False,
+        # Usuwanie standardowego tytułu osi X
+        xaxis=dict(title=dict(text="")),
+        # Tytuł osi x jako adnotacja
+        annotations=[
+            dict(
+                x=0.5,              
+                y=0.19,             
+                xref="paper",        
+                yref="paper",
+                text=i18n.t("Wartość wylosowana"),
+                showarrow=False,     
+                font=dict(size=12),
+                xanchor='center',     
+                yanchor='bottom'
+            )
+        ] 
+    )
+
+    return fig  
+
+
+def wykres_3(xy, x_range, y_pdf):
+    # wykres PDF na stronie Sampling 2D i zmiana języka   
+    
+    fig = go.Figure()
+
+    fig = fig.add_trace(
+        go.Scatter(x=x_range, y=y_pdf, mode='lines', name='PDF',
+                line=dict(color='firebrick', width=3))
+    )
+
+    lang = input.Language() 
+    i18n.set("locale", lang)
+
+    fig.update_layout(
+        xaxis_title= xy,
+        yaxis_title=i18n.t("gęstość prawdopodobieństwa")
+    )
+    return fig  
+
+
+def wykres_4(xx, yy, dane):
+    # wykresy wygenerowanych danych 2D wg Monte Carlo lub LHS
+
+    fig = px.scatter(dane, x=xx, y=yy, 
+                    marginal_x="histogram", marginal_y="histogram",
+                    color_discrete_sequence=["#3f70bf"])
+
+    fig.update_traces(
+        selector=dict(type='histogram'),
+        nbinsx=50,
+        nbinsy=50,
+        marker_line_width=1,
+        marker_line_color="white" 
+    )
+    return fig      
+               
+```
+

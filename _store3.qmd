@@ -1,0 +1,262 @@
+
+```{python}
+# słownik jednolinijkowy
+
+tlumacz={
+    "translation": [
+        {
+        "en":"Text1",  "pl": "Tekst1"
+        },
+        {
+        "en": "Text2", "pl": "Tekst2"
+        },
+        {
+        "en": "Settings:", "pl": "Ustawienia:"
+        },
+        {
+        "en": "Number", "pl": "Liczba"
+        },
+        { "en": "Number of bins", "pl": "Liczba słupków"
+        },
+        {"en": "Distribution:", "pl": "Rozkład:"
+        },
+        {"en": "Annoucement", "pl": "Komunikat"
+        },
+        {"en": "Go", "pl": "Rób"
+        },
+        {"en": "Options:", "pl": "Opcje:"
+        },
+        {"en": "Mean", "pl": "Wartość średnia"
+        },
+        {"en": "Standard deviation", "pl": "Odchylenie standardowe"
+        },
+        { "en": "Sampled value", "pl": "Wartość wylosowana"
+        },
+        {"en": "probability density", "pl": "gęstość prawdopodobieństwa"
+        },
+        {"en": "Normal distribution", "pl": "Rozkład normalny"
+        },
+        {"en": " Histogram and PDF", "pl": "Histogram i krzywa gęstości prawdopodobieństwa"
+        },
+        {"en": "cumulative probability", "pl": "prawdopodobieństwo<br>skumulowane"
+        },
+        {"en": "CDF", "pl": "Dystrybuanta"
+        },
+        {"en": "Shape", "pl": "Kształt"
+        },
+        {"en": "Scale", "pl": "Skala"
+        },
+        {"en": "mu", "pl": "mi"
+        },
+        {"en": "10*alpha", "pl": "10*alfa"
+        },
+        {"en": "X distributions:", "pl": "Rozkłady dla X:"
+        },
+        {"en": "Y distributions:", "pl": "Rozkłady dla Y:"
+        },
+        {"en": "Sampling method:", "pl": "Metoda losowania:"
+        },
+        {"en": "Sample size:", "pl": "Liczba losowań:"
+        },
+        {"en": "Confirm", "pl": "Zatwierdź"
+        },
+        {"en": "The application was developed in two languages (Polish and English) using Quarto, Shiny Dashboard, and Python.", "pl": "Aplikacja została napisana  w wersji dwujęzycznej (polskiej i angielskiej), w Quarto Shiny Dashboard, w Pythonie."
+        }
+
+     ]
+}
+
+
+for index, item in enumerate(tlumacz["translation"]):
+    msg_id = item["pl"]  
+    
+     # Polska wersja
+    i18n.add_translation(msg_id, item["pl"], locale="pl")
+     # Angielska wersja
+    i18n.add_translation(msg_id, item["en"], locale="en")
+
+# # Ustawianie języka "lokalnego"
+current_lang = "pl"
+i18n.set("locale", current_lang)
+
+
+# Słownik dla tekstów wielolinijkowych
+
+import inspect
+
+slownik = {
+    "pl": {
+        "strona_1": {
+            "tytul": "",
+            "opis1": inspect.cleandoc("""
+                Celem aplikacji jest zobrazowanie różnic pomiędzy losowaniami typu 'Monte Carlo' i 'LHS' (Latin Hypercube Sampling) dla zmiennych rzeczywistych. Tego typu losowanie stosowane jest w modelowaniu rozkładów własności fizycznych, zwykle przybierających wartości większe od zera. 
+
+                Aplikacja ma również na celu wypróbowanie, jak zmiana parametrów rozkładów wpływa na ich kształt oraz na proces losowania.
+            """),
+            "opis2": inspect.cleandoc("""
+                ###### Poszczególne strony aplikacji służą do:
+                *   **Sampling 2D:** Porównania sposobów losowania 'Monte Carlo' i 'LHS' dla zmiennych ciągłych.
+                *   **Rozkłady / Distributions:** Zaznajomienia się z zastosowanymi rozkładami prawdopodobieństwa zmiennych ciągłych:
+                    *  Gauss,
+                    *  Gamma, 
+                    *  Log-Normal,
+                    *  Weibull,    
+                    *  Beta,
+                    *  Uniform.   
+            """),
+            "opis3": inspect.cleandoc("""
+                Wybór rozkładów podyktowany był faktem, że rozkład normalny Gaussa zawiera wartości od minus do plus nieskończoności. Rozkłady Gamma, Log-Normal, Weibulla i Beta pokrywają wyłącznie wartości dodatnie, więc są lepiej dostosowane do modelowania rozkładu wielkości fizycznych, zwłaszcza, gdy są one nieco tylko większe od zera. Ich rozrzut ma często rozkład niesymetryczny, prawoskośny. 
+            """),
+            "opis4": inspect.cleandoc("""
+                Każda ze stron roboczych aplikacji na własną instrukcję obsługi, dostępną po aktywowaniu strony.
+
+                Aplikacja stosuje wykresy z biblioteki Plotly, więc bądź cierpliwy/wa. 
+            """)
+        },
+        "strona_2": {
+            "tytul": "Wprowadzenie",
+            "opis1": inspect.cleandoc("""
+                Próbkowanie losowe typu 'Monte Carlo' polega na wielokrotnym losowaniu z jednakowym prawdopodobieństwem liczb z zakresu od 0 do 1 i następnie wyznaczeniu wartości zmiennych przy wykorzystaniu funkcji odwrotnej prawdopodobieństwa skumulowanego dla wylosowanych prawdopodobieństw.
+
+                W losowaniu LHS (Latin Hypercube Sampling) przedział prawdopodobieństwa (0, 1) dzieli się na podprzedziały (lub warstwy) o jednakowym prawdopodobieństwie. (Ich liczba jest równa liczbie losowań.) W każdym podprzedziale losowana jest jedna liczba (prawdopodobieństwo), która następnie jest transformowana na zmienną przy pomocy funkcji odwrotnej prawdopodobieństwa skumulowanego. W losowaniu 2D zmienne są łączone w pary w sposób losowy tak, by każda warstwa każdego wymiaru występowała tylko raz, tworząc kwadrat łaciński w przestrzeni prawdopodobieństw.
+
+                Zaletą losowania 'LHS' jest bardziej równomierne niż w przypadku 'Monte Carlo' pokrycie przestrzeni zmiennych losowych.
+            """),        
+        },
+        "strona_2_1": {
+            "tytul": "Instrukcja obsługi",
+            "opis1": inspect.cleandoc("""
+                Funcje paneli bocznych:
+                *   Lewy: Wybór rodzaju rozkładu dla zmiennej x.
+                *   Prawy: 
+                    * Wybór liczby losowań (punktów na wykresie).
+                    * Wybór metody losowania.
+                    * Wybór rodzaju rozkładu dla zmiennej y.
+
+
+                Funcje zakładek:
+                *   Ustawienia / Settings: Wybór rodzaju rozkładu dla x i y (na panelach bocznych) oraz jego parametrów za pomocą suwaków.
+                *   Wykresy / Charts: Generowanie punktów w płaszczyznie (x,y). W przypadku prostego 'Monte Carlo' pojawia się tylko jeden wykres. Dla 'LHS' widoczne będą punkty w płaszcyźnie (x,y) oraz odpowiedni kwadrat łaciński (wykres wygenerowanych prawdopodobieństw).
+
+                Jeżeli początkowo nie widzisz różnicy w rozkładach punktów pomiędzy 'Monte Carlo' i 'LHS', zwiększ liczbę losowań do 1000 i przyjrzyj się histogramom marginalnym.
+                    
+            """),        
+        },
+        "strona_3": {
+            "tytul": "",
+            "opis1": inspect.cleandoc("""
+                Strona 'Rozkłady / Distributions' ma za zadanie pokazać, jak zmienia się kształt poszczególnych rozkładów przy zmianie ich parametrów. Formuły matematyczne gęstości prawdopodobieństw pokazano w okienku po prawej stronie.
+
+                Na każdej zakładce rozkładów wyświetlane są: funkcja gęstości prawdopodobieństwa i histogram oraz funkcja prawdopodobieństwa skumulowanego (dystrybuanta). 
+
+                Kształt tych krzywych może być zmieniany poprzez zmianę ich parametrów, widocznych po prawej stronie. Zmiana parametrów jest realizowana z pomocą suwaków, ze względu na wygodę operowania. Jednakże suwaki zmieniają wartości parametrów skokowo (co jednostkę wartości), więc wszędzie tam, gdzie istotne były wartości ułamkowe parametrów, suwaki wprowadzają wartości dzisięciokrotnie większe, które następnie w kodzie są korygowane tak, by ostatecznie wprowadzane wartości były prawidłowe.
+
+                Dodatkowo można zmienić liczbę słupków histogramów.
+
+           """),        
+        },         
+        "strona_3_1": {
+            "tytul": "Rozkłady (PDF):",
+            "opis1": inspect.cleandoc(r"""
+                <p>Normalny (Gaussa): f(x) = \( \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\frac{x-\mu}{\sigma}} \).</p>
+                <p>Gamma: f(x) = \( \frac{\beta^{ \alpha}}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x} \), gdzie \(\alpha\) to parametr kaształtu, a \(\beta\) - parametr skali; \( \Gamma(\alpha) \) to funkcja Gamma.</p>
+                <p>Log-Normal: f(x) = \( \frac{1}{x\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\frac{(\ln x-\mu)^2}{(\sigma)^2}} \).</p>
+                <p>Weibull: f(x) = \( \frac{a}{\lambda}(\frac{x}{\lambda})^{a-1}e^{-(\frac{x}{\lambda})^{a}} \), gdzie \( a \) to parametr kształtu, a \( \lambda \) to parametr skali.</p>
+                <p>Beta: f(x) = \( \frac{x^{\alpha-1}(1-x)^{\beta-1}}{B(\alpha, \beta)} \), gdzie \( \alpha \) i \( \beta \) to parametry kształtu, a \( B(\alpha, \beta) \) to funkcja Beta.</p>
+                <p>Jednostajny (Uniform): f(x) = \( \frac{1}{b-a} \), gdzie \( a \) i \( b \) są granicami przedziału \( x \) o rozkładzie jednostajnym.</p>
+            """),        
+        },                
+    },
+    "en": {
+        "strona_1": {
+            "tytul": "",
+            "opis1": inspect.cleandoc("""
+                This application illustrates the differences between "Monte Carlo" sampling and "Latin Hypercube Sampling" (LHS) for continuous variables. These samplings are used to model the distributions of physical properties, which usually have values greater than zero. 
+
+                The application also demonstrates how changing the parameters of distributions affects their shape and the sampling process.            
+            """),
+            "opis2": inspect.cleandoc("""
+                ###### The individual pages of the application are used for:
+                *   **2D Sampling:** Comparing the ‘Monte Carlo’ and ‘LHS’ sampling methods for continuous variables.
+                *   **Distributions:** Familiarizing yourself with the probability distributions used for continuous variables:
+                    *  Gauss,
+                    *  Gamma, 
+                    *  Log-Normal,
+                    *  Weibull,    
+                    *  Beta,
+                    *  Uniform.   
+            """),
+            "opis3": inspect.cleandoc("""
+                The choice of distributions was dictated by the fact that the Gaussian normal distribution spans values from negative to positive infinity. The Gamma, Log-Normal, Weibull, and Beta distributions cover only positive values, so they are better suited for modeling the distribution of physical quantities, especially when these quantities are only slightly greater than zero. These distributions are often asymmetric and right-skewed.
+            """),
+            "opis4": inspect.cleandoc("""
+                There is a user guide for each page of the app, which becomes available once the page is loaded.
+
+                The app uses charts from the Plotly library, so be patient.
+            """)
+        },
+        "strona_2": {
+            "tytul": "Introduction",
+            "opis1": inspect.cleandoc("""
+                In Monte Carlo sampling, numbers are repeatedly drawn from the range 0 to 1 with equal probability. Then, the values of the variables are determined using the inverse cumulative probability function for the drawn probabilities.
+
+                In Latin Hypercube Sampling (LHS), the probability interval (0, 1) is divided into subintervals (or layers) with equal probability. (The number of subintervals equals the number of samples.) Only one number (probability) is sampled in each subinterval and transformed into a variable using the inverse cumulative probability function. In two-dimensional (2D) sampling, variables are randomly paired so that each stratum of each dimension occurs only once, forming a Latin square in the probability space.
+
+                LHS sampling has the advantage of covering the space of random variables more uniformly than Monte Carlo sampling.     
+            """),
+        },
+        "strona_2_1": {
+            "tytul": "User Manual",
+            "opis1": inspect.cleandoc("""
+                Sidebar Features:
+                *   Left: Select the distribution type for variable x.
+                *   Right: 
+                    * Select the number of samples (points on the graph).
+                    * Select the sampling method.
+                    * Select the distribution type for variable y.
+
+                Tab Features:
+                *   Ustawienia / Settings: Select the distribution type for x and y (on the sidebars) and adjust its parameters using the sliders.
+                *   Wykresy / Charts: Generate points in the x,y-plane. For a simple ‘Monte Carlo’ simulation, only one chart appears. For ‘LHS’, points in the x,y-plane and the corresponding Latin square (chart of generated probabilities) will be visible.
+
+                If you  initially cannot see a difference in the point distributions between ‘Monte Carlo’ and ‘LHS’, increase the number of draws to 1,000 and examine the marginal histograms.
+           """),        
+        },
+        "strona_3": {
+            "tytul": "",
+            "opis1": inspect.cleandoc("""
+                The “Rozkłady / Distributions” page shows how the shape of an individual distribution changes when its parameters are altered. The mathematical formulas for the probability density functions are displayed in the pane on the right.
+
+                Each distribution tab shows the probability density function (PDF), the histogram, and the cumulative distribution function (CDF). 
+
+                You can modify the shape of these curves by changing their parameters. For ease of use, parameter changes are made using sliders. However, the sliders change parameter values in discrete steps, so wherever fractional parameter values are important, the sliders enter values ten times larger. These values are then corrected in the code so that the final values entered are correct.
+
+                You can also change the number of histogram bins.
+
+           """),
+        },        
+        "strona_3_1": {
+            "tytul": "Distributions (PDF):",
+            "opis1": inspect.cleandoc(r"""
+                <p>Normal (Gauss): f(x) = \( \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\frac{x-\mu}{\sigma}} \).</p>
+                <p>Gamma: f(x) = \( \frac{\beta^{ \alpha}}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x} \), where \(\alpha\) is the shape parameter , and \(\beta\) - the scale parametr ; \( \Gamma(\alpha) \) is Gamma function.</p>
+                <p>Log-Normal: f(x) = \( \frac{1}{x\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\frac{(\ln x-\mu)^2}{(\sigma)^2}} \).</p>
+                <p>Weibull: f(x) = \( \frac{a}{\lambda}(\frac{x}{\lambda})^{a-1}e^{-(\frac{x}{\lambda})^{a}} \), where \( a \) is the shape, and \( \lambda \) is the scale parametr.</p>
+                <p>Beta: f(x) = \( \frac{x^{\alpha-1}(1-x)^{\beta-1}}{B(\alpha, \beta)} \), where \( \alpha \) and \( \beta \) are shape parameters, and \( B(\alpha, \beta) \) is Beta function.</p>
+                <p>Uniform: f(x) = \( \frac{1}{b-a} \), where \( a \) i \( b \) are limits of \( x \).</p>
+            """),        
+        },                               
+    }
+}
+
+def get_text(lang: str, strona: str, klucz: str) -> str:
+    # Domyślny
+    jezyk_slownik = slownik.get(lang, slownik["pl"])
+    
+    # Pobierz dla konkretnej podstrony
+    strona_slownik = jezyk_slownik.get(strona, {})
+    
+    # Zwróć tekst lub pusty ciąg, jeśli klucz nie istnieje
+    return strona_slownik.get(klucz, "")
+
+```

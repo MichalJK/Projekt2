@@ -1,0 +1,83 @@
+
+```{python}
+
+# MathJax ładowany jawnie z pełną konfiguracją delimiterów i obsługą zakładek. 
+
+ui.tags.head(
+    ui.tags.script("""
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\\\(', '\\\\)']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    """),
+    ui.tags.script(
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js",
+        id="MathJax-script",
+        async_="true"
+    )
+)
+
+# Skanuje stronę i zamienia tekst texa na wzory (z opóżnieniem 100 lub 150ms), gdy Shiny lub użytkownik coś zmienia
+
+ui.tags.script("""
+    $(document).on('shiny:value', function() {
+        setTimeout(function() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }, 100);
+    });
+
+    $(document).on('click', '.nav-link', function() {
+        setTimeout(function() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }, 150);
+    });
+""")
+```
+
+
+```{python}
+# Skrypt działający na główny pasek nawigacji; wyszukuje nazwę klikniętej strony lub linku nawigacyjnego i przekazuje do serwera (wykonuje się funkcja sidebar_napis())
+
+ui.tags.script("""
+    $(document).on('click', '.navbar-nav .nav-link', function() {
+        var pageTitle = $(this).find('.nav-link-text').text().trim();
+        // Jeśli nie ma nav-link-text, weź tekst
+        if (pageTitle === "") { pageTitle = $(this).text().trim(); }
+        Shiny.setInputValue('active_page', pageTitle);
+    });
+""")
+
+# Skrypt powodujący zapamiętanie wybranych ustawień i treści na nieaktywnych stronach
+
+ui.tags.script("""
+    // Zapisuje wybór przy każdej zmianie — dla wszystkich radio buttons
+    $(document).on('change', 'input[type="radio"]', function() {
+        var name = $(this).attr('name');
+        localStorage.setItem('radio_' + name, $(this).val());
+    });
+    
+    // Przywraca, gdy widget pojawia się w DOM
+    var observer = new MutationObserver(function() {
+        $('input[type="radio"]').each(function() {
+            var name = $(this).attr('name');
+            var saved = localStorage.getItem('radio_' + name);
+            if (saved) {
+                $('input[name="' + name + '"]')
+                    .filter('[value="' + saved + '"]')
+                    .prop('checked', true)
+                    .trigger('change');
+            }
+        });
+    });
+    observer.observe(document.body, {childList: true, subtree: true});
+""")
+
+
+```
+

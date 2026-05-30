@@ -1,0 +1,12 @@
+{
+    "https://api.shinyapps.io": {
+        "server_url": "https://api.shinyapps.io",
+        "filename": "C:\\Users\\mk\\Documents\\Moje Projekty\\Projekt2",
+        "app_url": "https://michal-kolodziejczyk.shinyapps.io/projekt2/",
+        "app_id": "17443592",
+        "app_guid": null,
+        "title": "Projekt2",
+        "app_mode": "python-shiny",
+        "app_store_version": 1
+    }
+}
